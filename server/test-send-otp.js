@@ -155,3 +155,16 @@ runTests().catch((err) => {
   console.error('Test suite failed:', err);
   process.exit(1);
 });
+
+
+
+// mailer start
+// const transporter = nodemailer.createTransport({
+//     secure :true,
+//     host:"smtp.gail.com",
+//     port:465,
+//     auth:{
+//         user:"sreegiri00@gmail.com",
+//         pass:""
+//     }
+// })

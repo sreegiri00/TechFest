@@ -6,6 +6,7 @@ import { User, Otp } from '../models/index.js';
 import { auth, admin, sign } from '../middleware/auth.js';
 import { wrap, pub, sendOtp } from '../utils.js';
 
+
 const r = Router();
 const limit = rateLimit({ windowMs: 15 * 60 * 1000, max: 30 });
 const hash = (email, code) => crypto.createHmac('sha256', process.env.JWT_SECRET).update(email + code).digest('hex');
