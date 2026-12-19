@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { api } from '../api.js';
 import { Badge, Chat, Panel, QrReader, toast, useLoad } from '../components/common.jsx';
 
+
 const Loading = ({ data, err }) => (err ? <p className="err">{err}</p> : !data ? <p className="m">Loading…</p> : null);
 
 export function Dashboard() {
@@ -13,7 +14,7 @@ export function Dashboard() {
       <h1>Dashboard</h1>
       <div className="stats" style={{ marginTop: 14 }}>
         {[['Users', s.users], ['Events', s.events], ['Ongoing', s.ongoing], ['Completed', s.completed], ['Meals served', s.meals]].map(([l, v]) => (
-          <div className="stat" key={l}><b>{v}</b><span className="m s">{l}</span></div>
+          <div className="stat" key={l} ><b>{v}</b><span className="m s">{l} </span></div>
         ))}
       </div>
       <h2>Registrations per event</h2>
@@ -29,29 +30,91 @@ export function Dashboard() {
   );
 }
 
+
 export function Users() {
   const [users, , err, setUsers] = useLoad(() => api.get('/users'));
   const [sel, setSel] = useState(null);
-  const u = users?.find((x) => x.id === sel);
+  const [showSearch, setShowSearch] = useState(false);
+  const [search, setSearch] = useState('');
+
+  const u = users?.find((x) => x._id === sel);
+
+  const filteredUsers = users?.filter((x) =>
+    x.name?.toLowerCase().includes(search.toLowerCase()) ||
+    x.email?.toLowerCase().includes(search.toLowerCase())
+  );
+
   if (u) {
     return (
       <>
-        <button className="back" onClick={() => setSel(null)}>← All users</button>
-        <Panel u={u} onChange={(nu) => setUsers((us) => us.map((x) => (x.id === nu.id ? nu : x)))} />
+        <button className="back" onClick={() => setSel(null)}>
+          ← All users
+        </button>
+        <Panel
+          u={u}
+          onChange={(nu) =>
+            setUsers((us) =>
+              us.map((x) => (x._id === nu._id ? nu : x))
+            )
+          }
+        />
       </>
     );
   }
+
   return (
     <>
-      <h1>Users</h1>
+      <div className="users-header">
+        <h1>Users</h1>
+
+        <button
+          className="search-toggle"
+          onClick={() => {
+            setShowSearch(!showSearch);
+            setSearch('');
+          }}
+          title="Search users"
+        >
+          {showSearch ? '✕' : '🔍'}
+        </button>
+      </div>
+
+      {showSearch && (
+        <input
+          type="text"
+          className="user-search"
+          placeholder="Search by name or email..."
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          autoFocus
+        />
+      )}
+
       <div style={{ marginTop: 14 }}>
         <Loading data={users} err={err} />
-        {users?.map((x) => (
-          <div className="card ev" key={x.id} onClick={() => setSel(x.id)}>
+
+        {filteredUsers?.map((x) => (
+          <div
+            className="card ev"
+            key={x._id}
+            onClick={() => setSel(x._id)}
+          >
             <div className="ic">👤</div>
-            <div className="grow"><div className="t">{x.name}</div><div className="m s">{x.email}</div><div className="m s">{x.events.length} events</div></div>
+            <div className="grow">
+              <div className="t">{x.name}</div>
+              <div className="m s">{x.email}</div>
+              <div className="m s">
+                {x.events.length} events
+              </div>
+            </div>
           </div>
         ))}
+
+        {users && filteredUsers?.length === 0 && (
+          <p className="m" style={{ textAlign: 'center', marginTop: 20 }}>
+            No users found.
+          </p>
+        )}
       </div>
     </>
   );
@@ -66,7 +129,7 @@ export function AdminEvents() {
       <div style={{ marginTop: 14 }}>
         <Loading data={events} err={err} />
         {events?.map((e) => (
-          <div className="card" key={e.id}>
+          <div className="card" key={e._id}> {/* urapilla */}
             <div className="row"><span className="t">{e.icon} {e.name}</span><Badge s={e.status} /></div>
             <div className="m s">{e.time} · 📍 {e.venue}</div>
             <div className="m s">{e.participants} participants</div>
@@ -107,19 +170,56 @@ export function Scan() {
   );
 }
 
+
 export function AdminChat() {
   const [users, , err] = useLoad(() => api.get('/users'));
   const [sel, setSel] = useState(null);
-  if (!users) return <><h1>Chat</h1><Loading data={users} err={err} /></>;
-  const id = sel || users[0]?.id;
-  const cur = users.find((u) => u.id === id);
-  if (!cur) return <><h1>Chat</h1><p className="m">No students yet.</p></>;
+
+  if (!users) {
+    return (
+      <>
+        <h1>Chat</h1>
+        <Loading data={users} err={err} />
+      </>
+    );
+  }
+
+  // Use MongoDB _id consistently
+  const id = sel ?? users[0]?._id;
+
+  const cur = users.find(
+    (u) => String(u._id) === String(id)
+  );
+
+  if (!cur) {
+    return (
+      <>
+        <h1>Chat</h1>
+        <p className="m">No students yet.</p>
+      </>
+    );
+  }
+
   return (
     <>
       <div className="tabs" style={{ marginTop: 0 }}>
-        {users.map((u) => <button key={u.id} className={u.id === id ? 'on' : ''} onClick={() => setSel(u.id)}>{u.name}</button>)}
+        {users.map((u) => (
+          <button
+            key={u._id}
+            className={String(u._id) === String(id) ? 'on' : ''}
+            onClick={() => setSel(u._id)}
+          >
+            {u.name}
+          </button>
+        ))}
       </div>
-      <Chat key={id} studentId={id} title={cur.name} sub="Student chat" />
+
+      <Chat
+        key={id}
+        studentId={id}
+        title={cur.name}
+        sub="Student chat"
+      />
     </>
   );
 }

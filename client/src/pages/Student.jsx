@@ -22,7 +22,7 @@ export function Home() {
       </div>
       <Loading data={events} err={err} />
       {my.map((e) => (
-        <div className="card ev" key={e.id} onClick={() => { setEvId(e.id); go('detail'); }}>
+        <div className="card ev" key={e._id} onClick={() => { setEvId(e.id); go('detail'); }}> {/* urpilla */}
           <div className="ic">{e.icon}</div>
           <div className="grow">
             <div className="row"><span className="t">{e.name}</span><Badge s={e.status} /></div>
@@ -59,7 +59,7 @@ export function AddEvent() {
       <div style={{ marginTop: 14 }}>
         <Loading data={events} err={err} />
         {list.map((e) => (
-          <div className="card row" key={e.id}>
+          <div className="card row" key={e._id}>{/* urpilla */}
             <div className="ev grow" onClick={() => { setEvId(e.id); go('detail'); }}>
               <div className="ic">{e.icon}</div>
               <div className="grow">

@@ -1,4 +1,3 @@
-
 {
   "name": "techfest-hub",
   "private": true,
@@ -12,7 +11,8 @@
     "start": "npm --prefix server start"
   },
   "dependencies": {
-    "dotenv": "^18.0.9"
+    "dotenv": "^18.0.9",
+    "react-router-dom": "^7.18.8"
   },
   "devDependencies": {
     "concurrently": "^10.1.0"

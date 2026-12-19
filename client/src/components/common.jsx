@@ -53,7 +53,7 @@ export function QrReader({ onScan }) {
 export function Panel({ u, onChange }) {
   async function toggle(meal) {
     try {
-      const nu = await api.patch(`/users/${u.id}/meals`, { meal, eaten: !u.meals[meal] });
+      const nu = await api.patch(`/users/${u._id}/meals`, { meal, eaten: !u.meals[meal] });
       toast(`${meal} marked ${nu.meals[meal] ? 'eaten' : 'not eaten'}`);
       onChange(nu);
     } catch (e) { toast(e.message); }
@@ -65,7 +65,7 @@ export function Panel({ u, onChange }) {
       <h2>Events</h2>
       {u.events.length
         ? u.events.map((e) => (
-            <div className="row" style={{ marginBottom: 8 }} key={e.id}><span>{e.icon} {e.name}</span><Badge s={e.status} /></div>
+            <div className="row" style={{ marginBottom: 8 }} key={e._id}><span>{e.icon} {e.name}</span><Badge s={e.status} /></div>
           ))
         : <p className="m s">No events yet.</p>}
       <h2>Food</h2>
@@ -80,6 +80,7 @@ export function Panel({ u, onChange }) {
 }
 
 export function Chat({ studentId, title, sub }) {
+  console.log("stu==",studentId);
   const { user } = useApp();
   const adm = user.role === 'admin';
   const path = adm ? `/chat/${studentId}` : '/chat';
@@ -105,7 +106,7 @@ export function Chat({ studentId, title, sub }) {
       <h1>{title}</h1>
       <p className="m s" style={{ marginBottom: 14 }}>{sub}</p>
       <div className="chat" style={{ paddingBottom: 80 }}>
-        {msgs.map((m) => <div key={m.id} className={'msg ' + ((m.from === 'admin') === adm ? 'me' : 'o')}>{m.text}</div>)}
+        {msgs.map((m) => <div key={m._id} className={'msg ' + ((m.from === 'admin') === adm ? 'me' : 'o')}>{m.text}</div>)}
         <div ref={end} />
       </div>
       <div className="send">

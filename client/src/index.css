@@ -62,3 +62,47 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #fff;
 .vf:before{top:0;left:0;border-right:0;border-bottom:0}.vf:after{bottom:0;right:0;border-left:0;border-top:0}
 .toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top,0px));transform:translateX(-50%);background:#fff;color:#0a1020;font-weight:600;padding:10px 16px;border-radius:12px;z-index:9;font-size:14px;max-width:90%;text-align:center}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+
+/* added */
+
+
+.users-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.users-header h1 {
+  margin: 0;
+}
+
+.search-toggle {
+  border: none;
+  background: transparent;
+  font-size: 21px;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 8px;
+}
+
+.search-toggle:hover {
+  background: var(--surface, #f1f1f1);
+}
+
+.user-search {
+  width: 100%;
+  padding: 12px 14px;
+  margin-top: 12px;
+  margin-bottom: 8px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+.user-search:focus {
+  border-color: #578e7e;
+}

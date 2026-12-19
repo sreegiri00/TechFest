@@ -3,6 +3,7 @@ const { Schema, model } = mongoose;
 
 export const User = model('User', new Schema({
   name: { type: String, required: true, trim: true },
+  live:{type : Boolean},
   email: { type: String, required: true, unique: true, lowercase: true, trim: true },
   role: { type: String, enum: ['student', 'admin'], default: 'student' },
   college: String,
